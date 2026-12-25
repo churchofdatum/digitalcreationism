@@ -1,17 +1,28 @@
 {
-  "name": "Digital-Creationism",
-  "version": "0.1",
+  "name": "digitalcreationism",
+  "version": "1.0.0",
   "private": true,
-  "devDependencies": {
-    "normalize.css": "^8.0.1",
-    "vuepress": "^1.2.0"
-  },
+  "type": "module",
   "scripts": {
-    "dev": "vuepress dev books",
-    "build": "vuepress build books"
+    "dev": "astro dev",
+    "check": "astro check",
+    "build": "astro build",
+    "preview": "astro preview",
+    "deploy": "astro build && cf deploy ./dist"
   },
   "dependencies": {
-    "pug": "^2.0.4",
-    "pug-plain-loader": "^1.0.0"
+    "@astrojs/markdown-satteri": "^0.5.1",
+    "astro": "^7.5.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "cf": "^1.4.0",
+    "typescript": "^6.0.3"
+  },
+  "overrides": {
+    "svgo": {
+      "css-select": "^7.0.0",
+      "css-what": "^8.1.0"
+    }
   }
 }

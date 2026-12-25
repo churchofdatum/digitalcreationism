@@ -30,6 +30,26 @@ Any language is welcomed, and contents in all the language don't have to be the 
 
 ---
 
+### Editing and running the site
+The site is built with [Astro](https://astro.build/) and served by Cloudflare Workers.
+
+- Verses and chapters: `src/content/pages/`. The path becomes the URL, so `ja/genesis/index.md` is `/ja/genesis/`.
+- "About This Project" texts: `src/content/about/`
+- Site names and descriptions for each language: `src/locales.ts`
+
+You need Node.js 22.23.4 or later.
+
+```sh
+npm install
+npm run dev      # preview while editing
+npm run check    # check for errors
+npm run deploy   # build and publish (needs `npx cf auth login` once)
+```
+
+Merging a change on GitHub does not publish it. The site owner publishes it with `npm run deploy`.
+
+---
+
 ### To do list & the progress
 - Release a website 
 　-> It's out! http://digitalcreationism.com (Oct 29)

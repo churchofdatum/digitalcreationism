@@ -75,7 +75,7 @@ VuePress独自の`::: slot`記法はAstroにないので、内容を次のよう
 
 全ページをビルド時に生成するので、Workersの静的アセット配信だけを使い、サーバー側のコードもブラウザ用のJavaScriptも置かない。Astro用のCloudflareアダプタも入れない。
 
-ツールはAstro 7、Cloudflareの公式CLIである[`cf`](https://developers.cloudflare.com/cf/)、npmを使い、`package-lock.json`で版を固定する。`cf`の設定ファイル`cloudflare.config.ts`には次を書く。
+ツールはAstro 7、Cloudflareの公式CLIである[`cf`](https://developers.cloudflare.com/cf/)、npmを使い、`package-lock.json`で版を固定する。サーバー側のコードがない構成では`cf deploy`がビルド出力を自動で見つけないので、`cf deploy ./dist`と配信するディレクトリを指定する。`cf`の設定ファイル`cloudflare.config.ts`には次を書く。
 
 | 設定 | 値 | 意味 |
 |---|---|---|
@@ -134,7 +134,7 @@ DNSは現在ムームードメインのネームサーバーが応答してい�
    - 8ページの`lang`、`title`、`description`、表示される文字列、リンク先が、使い捨てのスクリプトによる比較で一致する（見出しの`#`リンクと、連続する空白の数を除く）。
    - 幅1280pxと390pxのスクリーンショットを目視で比べ、「見た目」に挙げた変更点のほかに違いがない。
 4. README.mdに、開発・編集・デプロイの手順を書く。
-5. オーナーが`cf auth login`でログインした後、`cf deploy`でビルドとデプロイを行う。確認用URLで手順3の比較をもう一度行い、あわせて次を確かめる。
+5. オーナーが`cf auth login`でログインした後、`npm run deploy`でビルドとデプロイを行う。確認用URLで手順3の比較をもう一度行い、あわせて次を確かめる。
    - `/en`が`/en/`へ転送され、存在しないURLが404を返す。
    - 同じURLで残す4つのファイルが取得できる。
    - `_headers`の3項目が効いている。

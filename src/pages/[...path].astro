@@ -1,0 +1,47 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { localeCodes, type Locale } from '../locales';
+
+export async function getStaticPaths() {
+  const pages = await getCollection('pages');
+  return pages.map((page) => {
+    // トップページだけはidが「index」になるので、URLのパスなしに直す。
+    const path = page.id === 'index' ? undefined : page.id;
+    return { params: { path }, props: { page } };
+  });
+}
+
+const { page } = Astro.props;
+const { path } = Astro.params;
+const locale = (path?.split('/')[0] ?? 'en') as Locale;
+const { title, coverLead, coverShout } = page.data;
+
+const { Content } = await render(page);
+const hasBody = Boolean(page.body?.trim());
+
+// プロジェクト紹介は、トップページと各言語のトップにだけ載せる。
+const about = path?.includes('/') ? undefined : await getEntry('about', path ?? 'home');
+const About = about && (await render(about)).Content;
+---
+
+<Base locale={locale} title={title}>
+  <section class="cover">
+    <div class="cover-container">
+      <div class="cover-hello-world">
+        {coverLead && <h1>{coverLead} <em>{coverShout}</em></h1>}
+        <cite class="hash-tag">#DigitalCreationism</cite>
+      </div>
+      <nav>
+        <ul class="language-list">
+          {localeCodes.map((code) => <li><a href={`/${code}`}>{code.toUpperCase()}</a></li>)}
+        </ul>
+      </nav>
+    </div>
+  </section>
+  <main>
+    {hasBody && <div class="content__default"><Content /></div>}
+    <div class="content__about">{About && <About />}</div>
+  </main>
+  <footer><small>© 2019 Digital Creationism</small></footer>
+</Base>

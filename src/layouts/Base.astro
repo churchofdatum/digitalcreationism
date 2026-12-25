@@ -1,0 +1,32 @@
+---
+import '../styles/normalize.css';
+import '../styles/global.css';
+import { locales, type Locale } from '../locales';
+
+interface Props {
+  locale: Locale;
+  title?: string;
+}
+
+const { locale, title } = Astro.props;
+const { siteTitle, description } = locales[locale];
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title ? `${title} | ${siteTitle}` : siteTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css?family=Noto+Serif|Roboto+Condensed|Roboto+Slab&display=swap"
+    />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

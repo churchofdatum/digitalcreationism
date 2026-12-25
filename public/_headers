@@ -1,0 +1,9 @@
+/*
+  Strict-Transport-Security: max-age=31536000
+
+/_astro/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+https://digitalcreationism.ymd7.workers.dev/*
+  X-Robots-Tag: noindex
